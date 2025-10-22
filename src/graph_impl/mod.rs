@@ -248,7 +248,7 @@ pub struct Edge<E, Ix = DefaultIx> {
     /// Next edge in outgoing and incoming edge lists.
     next: [EdgeIndex<Ix>; 2],
     /// Start and End node index
-    node: [NodeIndex<Ix>; 2],
+    pub node: [NodeIndex<Ix>; 2],
 }
 
 impl<E, Ix> Clone for Edge<E, Ix>

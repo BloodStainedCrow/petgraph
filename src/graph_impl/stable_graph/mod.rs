@@ -890,6 +890,10 @@ where
         )
     }
 
+    pub fn node_weights_mut_indexed(&mut self) -> impl Iterator<Item = (NodeIndex<Ix>, &mut N)> {
+        self.g.node_weights_mut().enumerate().filter_map(|(index, raw)| raw.as_mut().map(|n| (index, n))).map(|(index, n)| (NodeIndex::new(index), n))
+    }
+
     /// Index the `StableGraph` by two indices, any combination of
     /// node or edge indices is fine.
     ///
